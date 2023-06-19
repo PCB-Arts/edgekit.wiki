@@ -81,6 +81,55 @@ When testing a custom kernel, it's recommended to have a boot entry to boot from
 
 This file is responsible for booting the correct kernel with the chosen device-tree file. 
 
-TBD
+You need to edit the file, the following way: 
+1. Copy the block "LABEL primary" and rename it to "LABEL backup" 
+2. Change in the block "Label backup" the LINUX parameter from `/boot/Image` to `/boot/Image_Backup`
+
+The content of `/boot/extlinux/extlinux.conf` should look like the following: 
+
+```
+root@edgekit-desktop:/home/edgekit# cat /boot/extlinux/extlinux.conf
+TIMEOUT 30
+DEFAULT primary
+
+MENU TITLE L4T boot options
+
+LABEL primary
+      MENU LABEL primary kernel
+      LINUX /boot/Image
+      FDT /boot/dtb/kernel_tegra194-p3668-0001-p3509-0000.dtb
+      INITRD /boot/initrd
+      APPEND ${cbootargs} root=PARTUUID=7ded6a89-c1c6-42d0-98ff-b05c6b04da91 rw rootwait rootfstype=ext4 console=ttyTCU0,115200n8 console=tty0 fbcon=map:0 net.ifnames=0 video=efifb:off 
+
+LABEL backup 
+      MENU LABEL primary kernel
+      LINUX /boot/Image_Backup
+      FDT /boot/dtb/kernel_tegra194-p3668-0001-p3509-0000.dtb
+      INITRD /boot/initrd
+      APPEND ${cbootargs} root=PARTUUID=7ded6a89-c1c6-42d0-98ff-b05c6b04da91 rw rootwait rootfstype=ext4 console=ttyTCU0,115200n8 console=tty0 fbcon=map:0 net.ifnames=0 video=efifb:off
+
+# When testing a custom kernel, it is recommended that you create a backup of
+# the original kernel and add a new entry to this file so that the device can
+# fallback to the original kernel. To do this:
+#
+# 1, Make a backup of the original kernel
+#      sudo cp /boot/Image /boot/Image.backup
+#
+# 2, Copy your custom kernel into /boot/Image
+#
+# 3, Uncomment below menu setting lines for the original kernel
+#
+# 4, Reboot
+
+# LABEL backup
+#    MENU LABEL backup kernel
+#    LINUX /boot/Image.backup
+#    FDT /boot/dtb/kernel_tegra194-p3668-0001-p3509-0000.dtb
+#    INITRD /boot/initrd
+#    APPEND ${cbootargs}
+
+```
+With this configuration, we have two kernels, where we could boot from. 
+
 
 Now it's time to reboot the system. After rebooting the system you shall have all the kernel modules build in. No data from your user-space will be lost. 
