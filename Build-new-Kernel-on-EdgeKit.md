@@ -75,4 +75,12 @@ mv /boot/Image /boot/Image_Backup
 sudo cp arch/arm64/boot/Image /boot/Image 
 ```
 
+## Step 4 (Optional): Make the backup kernel usable
+
+When testing a custom kernel, it's recommended to have a boot entry to boot from the original kernel. Otherwise we have to reflash the system, which takes longer. For this we take a look to the following file: `/boot/extlinux/extlinux.conf`
+
+This file is responsible for booting the correct kernel with the chosen device-tree file. 
+
+TBD
+
 Now it's time to reboot the system. After rebooting the system you shall have all the kernel modules build in. No data from your user-space will be lost. 
