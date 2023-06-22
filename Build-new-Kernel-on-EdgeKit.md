@@ -102,7 +102,7 @@ LABEL primary
       APPEND ${cbootargs} root=PARTUUID=7ded6a89-c1c6-42d0-98ff-b05c6b04da91 rw rootwait rootfstype=ext4 console=ttyTCU0,115200n8 console=tty0 fbcon=map:0 net.ifnames=0 video=efifb:off 
 
 LABEL backup 
-      MENU LABEL primary kernel
+      MENU LABEL backup kernel
       LINUX /boot/Image_Backup
       FDT /boot/dtb/kernel_tegra194-p3668-0001-p3509-0000.dtb
       INITRD /boot/initrd
