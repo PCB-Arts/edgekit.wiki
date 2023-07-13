@@ -1,37 +1,53 @@
 # General
 
-Sometimes there are missing some kernel modules, which we need for development and further for deployment. For the development or adaption-phase of your use-case we would recommend this tutorial, to flexible build the adjusted kernel Image on the EdgeKit itself. For example if you need the Wireguard module.
+Sometimes we need kernel modules that are missing for development and later use. For the development or customization phase of your use case, we recommend this tutorial to build the customized kernel image flexibly on EdgeKit itself. An example is if you need the Wireguard module.
 
 ## Step 1: Prepare environment on the EdgeKit
-This procedure needs some space left on the EdgeKit, make sure you have at least 20GB free. First of all we're creating a new folder in the home directory:
+
+This procedure needs some space left on the EdgeKit so make sure you have at least 20GB free. First of all we're creating a new folder in the home directory:
  
-`cd && mkdir kernel && cd kernel`
+```bash
+mkdir /home/edegekit/kernel && cd /home/edegekit/kernel
+```
 
-Also we're installing some dependencies for this further steps:
+Also we're installing some dependencies for further steps:
 
-`sudo apt-get install libncurses5-dev libssl-dev`
+```bash
+sudo apt-get install build-essential bc libncurses5-dev libssl-dev
+```
 
 Now we have to download the kernel source files directly from NVIDIA, for that please check which Release you've installed on your EdgeKit with 
 
-`cat /etc/nv_tegra_release`:
+```bash
+cat /etc/nv_tegra_release
+```
 
-> e.g. Output: # R35 (release), REVISION: 3.1, GCID: 32827747, BOARD: t186ref, EABI: aarch64, DATE: Sun Mar 19 15:19:21 UTC 2023
+sample Output:
+
+```
+# R35 (release), REVISION: 3.1, GCID: 32827747, BOARD: t186ref, EABI: aarch64, DATE: Sun Mar 19 15:19:21 UTC 2023
+```
 
 The release (R35) and the revision (3.1) is necessary for downloading the correct source files with the following structure: 
 
-`wget https://developer.nvidia.com/downloads/embedded/l4t/rXX_release_vYYY/sources/public_sources.tbz2/ -O public_sources.tar.gz `
+```bash
+wget https://developer.nvidia.com/downloads/embedded/l4t/rXX_release_vYYY/sources/public_sources.tbz2/ -O public_sources.tar.gz
+```
 
 XX = release e.g. 35
 
 YYY = revision with dot as seperation e.g. 3.1 
 
 So in this example we would have following command: 
-`wget https://developer.nvidia.com/downloads/embedded/l4t/r35_release_v3.1/sources/public_sources.tbz2/ -O public_sources.tar.gz `
 
-After downloading the sources, we're extract them and enter the correct directory: 
-
+```bash
+wget https://developer.nvidia.com/downloads/embedded/l4t/r35_release_v3.1/sources/public_sources.tbz2/ -O public_sources.tar.gz
 ```
-tar xvf public_sources.tar.gz 
+
+After downloading the sources, we extract them and enter the correct directory: 
+
+```bash
+tar -xvf public_sources.tar.gz 
 cd Linux_for_Tegra/source/public/ 
 tar -xvjf kernel_src.tbz2 
 cd kernel/kernel-5.10 
@@ -39,15 +55,26 @@ cd kernel/kernel-5.10
 
 ## Step 2: Configuring the kernel modules
 
-First of all we're taking the default kernel configuration as a basis with the following command: 
+First of all we are changing to root and set the environment variables for the `make` commands:
 
-`sudo zcat /proc/config.gz > .config`
+```bash
+sudo su -
+export LOCALVERSION="-tegra"
+```
 
-Then we're switching to configuration mode (please change the path if you're configuring another kernel than the 5.10): 
+Then we're taking the default kernel configuration as a basis with the following command: 
 
-`make ARCH=arm64 O=/home/edgekit/kernel/Linux_for_Tegra/source/public/kernel/kernel-5.10 menuconfig`
+```bash
+make tegra_defconfig
+```
 
-Now we're gonna to activate the module, we want to have within the kernel (in this example Wireguard): 
+Now we're changing some kernel configurations: 
+
+```bash
+make menuconfig
+```
+
+Here we're gonna activate the module we want to have within the kernel (in this example: Wireguard): 
 
 ```
 Device Drivers  --->
@@ -56,36 +83,33 @@ Device Drivers  --->
         <*>   WireGuard secure network tunnel
 ```
 
+Make sure the module is marked with a star (`*`) so it will be included in the kernel. Creating a external module (`M`) is not covered in this tutorial.
+
 ## Step 3: Building the kernel modules
 
-Now we're gonna to build the kernel modules, this takes a while (1-2 hours). 
+Now we're gonna to build the kernel modules, this takes a while. 
 
 ```
-make olddefconfig 
-make prepare 
-make modules_prepare 
-make -j4 Image && make -j4 modules 
-sudo make modules_install
+make -j 16 Image
 ```
 
-If our kernel is build we have just an Image - file, which we need to replace on our EdgeKit. Herefore we make a backup of the old image file and copy the new file into the /boot/ directory: 
+When our kernel is build we have a new Image file, which we need to use on our EdgeKit. Herefore we copy the new file into the `/boot/` directory: 
 
+```bash
+cp arch/arm64/boot/Image /boot/Image_custom
 ```
-mv /boot/Image /boot/Image_Backup
-sudo cp arch/arm64/boot/Image /boot/Image 
-```
 
-## Step 4 (Optional): Make the backup kernel usable
+## Step 4: Make the custom kernel usable
 
-When testing a custom kernel, it's recommended to have a boot entry to boot from the original kernel. Otherwise we have to reflash the system, which takes longer. For this we take a look to the following file: `/boot/extlinux/extlinux.conf`
+When testing a custom kernel, it's recommended to have a boot entry to boot from the original kernel. Otherwise we have to reflash the system, which takes a long time and deletes all changes you made so far. For this we take a look to the following file: `/boot/extlinux/extlinux.conf`
 
 This file is responsible for booting the correct kernel with the chosen device-tree file. 
 
 You need to edit the file, the following way: 
 1. Copy the block "LABEL primary" and rename it to "LABEL backup" 
-2. Change in the block "Label backup" the LINUX parameter from `/boot/Image` to `/boot/Image_Backup`
+2. In the block "Label primary" change the LINUX parameter from `/boot/Image` to `/boot/Image_custom`
 
-The content of `/boot/extlinux/extlinux.conf` should look like the following: 
+The content of `/boot/extlinux/extlinux.conf` should look like this: 
 
 ```
 root@edgekit-desktop:/home/edgekit# cat /boot/extlinux/extlinux.conf
@@ -96,17 +120,10 @@ MENU TITLE L4T boot options
 
 LABEL primary
       MENU LABEL primary kernel
-      LINUX /boot/Image
-      FDT /boot/dtb/kernel_tegra194-p3668-0001-p3509-0000.dtb
+      LINUX /boot/Image_custom
+      FDT /boot/dtb/kernel_tegra234-p3767-0000-p3509-a02.dtb
       INITRD /boot/initrd
-      APPEND ${cbootargs} root=PARTUUID=7ded6a89-c1c6-42d0-98ff-b05c6b04da91 rw rootwait rootfstype=ext4 console=ttyTCU0,115200n8 console=tty0 fbcon=map:0 net.ifnames=0 video=efifb:off 
-
-LABEL backup 
-      MENU LABEL backup kernel
-      LINUX /boot/Image_Backup
-      FDT /boot/dtb/kernel_tegra194-p3668-0001-p3509-0000.dtb
-      INITRD /boot/initrd
-      APPEND ${cbootargs} root=PARTUUID=7ded6a89-c1c6-42d0-98ff-b05c6b04da91 rw rootwait rootfstype=ext4 console=ttyTCU0,115200n8 console=tty0 fbcon=map:0 net.ifnames=0 video=efifb:off
+      APPEND ${cbootargs} root=PARTUUID=8bc8ac27-14c8-4863-959a-b364831c47b6 rw rootwait rootfstype=ext4 mminit_loglevel=4 console=ttyTCU0,115200 console=ttyAMA0,115200 firmware_class.path=/etc/firmware fbcon=map:0 net.ifnames=0 
 
 # When testing a custom kernel, it is recommended that you create a backup of
 # the original kernel and add a new entry to this file so that the device can
@@ -121,15 +138,15 @@ LABEL backup
 #
 # 4, Reboot
 
-# LABEL backup
-#    MENU LABEL backup kernel
-#    LINUX /boot/Image.backup
-#    FDT /boot/dtb/kernel_tegra194-p3668-0001-p3509-0000.dtb
-#    INITRD /boot/initrd
-#    APPEND ${cbootargs}
+LABEL backup
+      MENU LABEL backup kernel
+      LINUX /boot/Image
+      FDT /boot/dtb/kernel_tegra234-p3767-0000-p3509-a02.dtb
+      INITRD /boot/initrd
+      APPEND ${cbootargs} root=PARTUUID=8bc8ac27-14c8-4863-959a-b364831c47b6 rw rootwait rootfstype=ext4 mminit_loglevel=4 console=ttyTCU0,115200 console=ttyAMA0,115200 firmware_class.path=/etc/firmware fbcon=map:0 net.ifnames=0 
 
 ```
-With this configuration, we have two kernels, where we could boot from. 
 
+With this configuration we have two kernels we can boot from. 
 
-Now it's time to reboot the system. After rebooting the system you shall have all the kernel modules build in. No data from your user-space will be lost. 
+Now it's time to reboot the system. After rebooting the system you should have all the kernel modules build in. No data from your user-space will be lost. 
