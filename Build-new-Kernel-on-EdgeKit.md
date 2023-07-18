@@ -7,7 +7,7 @@ Sometimes we need kernel modules that are missing for development and later use.
 This procedure needs some space left on the EdgeKit so make sure you have at least 20GB free. First of all we're creating a new folder in the home directory:
  
 ```bash
-mkdir /home/edegekit/kernel && cd /home/edegekit/kernel
+mkdir /home/edgekit/kernel && cd /home/edgekit/kernel
 ```
 
 Also we're installing some dependencies for further steps:
@@ -59,6 +59,7 @@ First of all we are changing to root and set the environment variables for the `
 
 ```bash
 sudo su -
+cd /home/edgekit/kernel/Linux_for_Tegra/source/public/kernel/kernel-5.10
 export LOCALVERSION="-tegra"
 ```
 
