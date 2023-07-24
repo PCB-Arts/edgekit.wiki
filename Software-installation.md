@@ -1,4 +1,4 @@
-# Install all CUDA libraries
+## Installation of NVIDIA Cuda accellerated Software
 
 The EdgeKit will be sent out without any CUDA related software, since it need around 5GB of disk-space. Install all needed Libraries for interacting with the GPU: 
 
@@ -36,3 +36,11 @@ Libraries:
 ```
 
 After running the nvidia-jetpack installation you should have version numbers behind all Libraries. 
+
+## VSCodium 
+
+For installing the VSCodium on EdgeKit just go to the download-page (via EdgeKit GUI or CLI): https://github.com/VSCodium/vscodium/releases and choose the latest installer for arm64 plattforms. Download it via GUI or via the CLI command "wget". 
+
+Install the VSCodium on the EdgeKit with ```dpkg -i codium_1.80.1.23194_arm64.deb```. 
+
+Run VSCodium on a shell with a GUI: ```codium --no-sandbox``` 
