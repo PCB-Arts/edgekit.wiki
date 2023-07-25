@@ -37,10 +37,11 @@ Libraries:
 
 After running the nvidia-jetpack installation you should have version numbers behind all Libraries. 
 
-## VSCodium 
+## VSCodium
 
-For installing the VSCodium on EdgeKit just go to the download-page (via EdgeKit GUI or CLI): https://github.com/VSCodium/vscodium/releases and choose the latest installer for arm64 plattforms. Download it via GUI or via the CLI command "wget". 
+For installing VSCodium on an EdgeKit just go to the download-page (via EdgeKit GUI or CLI): https://github.com/VSCodium/vscodium/releases and choose the latest `deb` package for `arm64` plattforms. Download it via GUI or via the CLI command `wget`.
 
-Install the VSCodium on the EdgeKit with ```dpkg -i codium_1.80.1.23194_arm64.deb```. 
+Install the VSCodium on the EdgeKit with ```sudo dpkg -i codium_1.80.1.23194_arm64.deb```.
 
-Run VSCodium on a shell with a GUI: ```codium --no-sandbox``` 
+Start VSCodium in a shell with the command: ```codium```
+In case the GUI does not open run: ```codium --no-sandbox```
