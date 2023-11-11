@@ -48,14 +48,11 @@ In case the GUI does not open run: ```codium --no-sandbox```
 
 ## Deepstream
 
-In this catalog you will find the latest deepstream installation for NVIDIA Jetson. Please download the arm64 package:
+In this catalog you will find the latest deepstream installation for NVIDIA Jetson. Please download the arm64.deb package:
 https://catalog.ngc.nvidia.com/orgs/nvidia/resources/deepstream
 
 Installation 
 
 ```
-$  sudo tar -xvf deepstream_sdk_v6.3.0_jetson.tbz2 -C /
-$ cd /opt/nvidia/deepstream/deepstream-6.3
-$ sudo ./install.sh
-$ sudo ldconfig
+sudo apt-get install ./deepstream-6.3_6.3.0-1_arm64.deb
 ```
