@@ -45,3 +45,17 @@ Install the VSCodium on the EdgeKit with ```sudo dpkg -i codium_1.80.1.23194_arm
 
 Start VSCodium in a shell with the command: ```codium```
 In case the GUI does not open run: ```codium --no-sandbox```
+
+## Deepstream
+
+In this catalog you will find the latest deepstream installation for NVIDIA Jetson. Please download the arm64 package:
+https://catalog.ngc.nvidia.com/orgs/nvidia/resources/deepstream
+
+Installation 
+
+```
+$  sudo tar -xvf deepstream_sdk_v6.3.0_jetson.tbz2 -C /
+$ cd /opt/nvidia/deepstream/deepstream-6.3
+$ sudo ./install.sh
+$ sudo ldconfig
+```
