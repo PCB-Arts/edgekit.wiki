@@ -86,6 +86,11 @@ Device Drivers  --->
 
 Make sure the module is marked with a star (`*`) so it will be included in the kernel. Creating a external module (`M`) is not covered in this tutorial.
 
+You should also not forget that tools may still need to be installed, such as for this example the package `wiregueard-tools` which provides the `wg` shell command:
+```bash
+sudo apt install --no-install-recommends wireguard-tools
+```
+
 ## Step 3: Building the kernel modules
 
 Now we're gonna to build the kernel modules, this takes a while. 
