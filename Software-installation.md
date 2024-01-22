@@ -56,3 +56,16 @@ Installation
 ```
 sudo apt-get install ./deepstream-6.3_6.3.0-1_arm64.deb
 ```
+
+## Tensorflow 
+
+Install TensorFlow and its dependencies by following the instructions provided [here](https://docs.nvidia.com/deeplearning/frameworks/install-tf-jetson-platform/index.html#prereqs). Please do not using the sudo command to install packages within your (virtual) environment.
+
+Verify installation with:
+```
+$ python3
+>>> import tensorflow
+```
+This command should execute without error. 
+
+To test the GPU utilization you can use this script [test script](https://github.com/PCB-Arts/edgekit/blob/main/testscripts/GPU_test.py) and verify the usage by the `jtop` command. 
