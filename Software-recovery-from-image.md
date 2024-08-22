@@ -7,6 +7,8 @@ They are some issues flashing with bad USB cables or with the wrong flashing pla
 ## Step 1 - Prepare the Image on the host computer
 Get in touch with the Team of PCB Arts, you'll receive a download link of the image (tar.gz) with the default settings (around 8GB). Download this image and extract the files with `sudo tar -xf FILENAME.tar.gz`. Enter the extracted folder "Linux_for_Tegra" with `cd Linux_for_Tegra`. 
 
+Run the following command:  `sudo tools/l4t_flash_prerequisites.sh`
+
 **The tar file needs to be extracted as root or with sudo to ensure that the extracted files have the correct owner. Otherwise the edgekit will not function properly!**
 
 ## Step 2 - Bring the EdgeKit into recovery mode
