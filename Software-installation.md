@@ -1,4 +1,10 @@
-## Installation of NVIDIA Cuda accellerated Software
+# Updated docs
+
+Please visit our new documenation at: https://edge-solutions.docs.pcb-arts.com/
+
+---
+
+# Installation of NVIDIA Cuda accellerated Software
 
 The EdgeKit will be sent out without any CUDA related software, since it need around 5GB of disk-space. Install all needed Libraries for interacting with the GPU: 
 
@@ -37,7 +43,7 @@ Libraries:
 
 After running the nvidia-jetpack installation you should have version numbers behind all Libraries. 
 
-## VSCodium
+# VSCodium
 
 For installing VSCodium on an EdgeKit just go to the download-page (via EdgeKit GUI or CLI): https://github.com/VSCodium/vscodium/releases and choose the latest `deb` package for `arm64` plattforms. Download it via GUI or via the CLI command `wget`.
 
@@ -57,7 +63,7 @@ Installation
 sudo apt-get install ./deepstream-6.3_6.3.0-1_arm64.deb
 ```
 
-## Tensorflow 
+# Tensorflow 
 
 Install TensorFlow and its dependencies by following the instructions provided [here](https://docs.nvidia.com/deeplearning/frameworks/install-tf-jetson-platform/index.html#prereqs). Please do not using the sudo command to install packages within your (virtual) environment.
 
