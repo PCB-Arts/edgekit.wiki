@@ -1,3 +1,9 @@
+# Updated docs
+
+Please visit our new documenation at: https://edge-solutions.docs.pcb-arts.com/
+
+---
+
 # General
 It happens, that you brick your local EdgeKit or just want to restore it to the default settings. For this we need to reflash the EdgeKit with a micro-USB cable and the original image. In this tutorial we will show you step for step the procedure. 
 
